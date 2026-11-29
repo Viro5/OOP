@@ -186,9 +186,12 @@ public class HashTableTest {
 
     @Test
     public void testConstructorsAndExceptions() {
-        Assertions.assertThrows(IllegalArgumentException.class, () -> new HashTable<>(-1, 0.75f));
-        Assertions.assertThrows(IllegalArgumentException.class, () -> new HashTable<>(16, -1.0f));
-        Assertions.assertThrows(IllegalArgumentException.class, () -> new HashTable<>(16, Float.NaN));
+        Assertions.assertThrows(IllegalArgumentException.class,
+                () -> new HashTable<>(-1, 0.75f));
+        Assertions.assertThrows(IllegalArgumentException.class,
+                () -> new HashTable<>(16, -1.0f));
+        Assertions.assertThrows(IllegalArgumentException.class,
+                () -> new HashTable<>(16, Float.NaN));
 
         HashTable<String, Number> customTable = new HashTable<>(32, 0.5f);
         Assertions.assertTrue(customTable.isEmpty());
