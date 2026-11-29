@@ -17,8 +17,11 @@ public class GradeBook {
     }
 
     /**
-     * Оформить пересдачу. Находит запись в зачетке, меняет оценку
-     * и сохраняет историю пересдачи.
+     * Оформить пересдачу.
+     *
+     * @param subjectName название предмета
+     * @param semester    семестр
+     * @param newGrade    новая оценка
      */
     public void processRetake(String subjectName, int semester, Grade newGrade) {
         for (SubjectRecord record : records) {
@@ -39,9 +42,6 @@ public class GradeBook {
         this.isPaidEducation = paidEducation;
     }
 
-    /**
-     * Формирует текстовый отчет о пересдачах.
-     */
     private String getRetakesInfo() {
         if (retakes.isEmpty()) {
             return "No retakes found.";
@@ -56,7 +56,7 @@ public class GradeBook {
     }
 
     /**
-     * 1. Текущий средний балл + инфо о пересдачах.
+     * Текущий средний балл.
      *
      * @return строка с результатом
      */
@@ -74,7 +74,7 @@ public class GradeBook {
     }
 
     /**
-     * 2. Перевод на бюджет.
+     * Возможность перевода на бюджет.
      *
      * @return строка с результатом
      */
@@ -88,9 +88,10 @@ public class GradeBook {
 
         for (SubjectRecord record : records) {
             if (record.getControlType() == ControlType.EXAM
-                    && (record.getSemester() == lastSession || record.getSemester() == prevSession)) {
+                    && (record.getSemester() == lastSession
+                    || record.getSemester() == prevSession)) {
                 if (record.getGrade() == Grade.SATISFACTORY) {
-                    return "Transfer denied: there is a satisfactory grade in exams during the last two sessions.";
+                    return "Transfer denied: there is a satisfactory grade in exams.";
                 }
             }
         }
@@ -98,12 +99,12 @@ public class GradeBook {
         if (retakes.isEmpty()) {
             return "Transfer possible. No retakes found.";
         } else {
-            return "Transfer possible, BUT retakes exist. A responsible person should review them. " + getRetakesInfo();
+            return "Transfer possible, BUT retakes exist. " + getRetakesInfo();
         }
     }
 
     /**
-     * 3. Красный диплом.
+     * Прогноз на красный диплом.
      *
      * @return строка с результатом
      */
@@ -131,11 +132,13 @@ public class GradeBook {
 
         double excellentPercent = (double) excellentCount / total * 100;
         if (excellentPercent < 75.0) {
-            return String.format("Red diploma denied: only %.1f%% of excellent grades (need 75%%).", excellentPercent);
+            return String.format(java.util.Locale.US,
+                    "Red diploma denied: only %.1f%% of excellent grades.", excellentPercent);
         }
 
         boolean hasExcellentVkr = records.stream()
-                .anyMatch(r -> r.getControlType() == ControlType.VKR && r.getGrade() == Grade.EXCELLENT);
+                .anyMatch(r -> r.getControlType() == ControlType.VKR
+                        && r.getGrade() == Grade.EXCELLENT);
         if (!hasExcellentVkr) {
             return "Red diploma denied: VKR is not excellent or missing.";
         }
@@ -143,12 +146,12 @@ public class GradeBook {
         if (retakes.isEmpty()) {
             return "Red diploma possible. No retakes found.";
         } else {
-            return "Red diploma possible, BUT retakes exist. A responsible person should review them. " + getRetakesInfo();
+            return "Red diploma possible, BUT retakes exist. " + getRetakesInfo();
         }
     }
 
     /**
-     * 4. Повышенная стипендия.
+     * Повышенная стипендия.
      *
      * @return строка с результатом
      */
@@ -158,20 +161,22 @@ public class GradeBook {
             if (record.getSemester() == currentSemester) {
                 hasCurrentSemesterGrades = true;
                 Grade grade = record.getGrade();
-                if (grade == Grade.SATISFACTORY || grade == Grade.UNSATISFACTORY || grade == Grade.FAIL) {
-                    return "Increased scholarship denied: bad grades in the current semester.";
+                if (grade == Grade.SATISFACTORY
+                        || grade == Grade.UNSATISFACTORY
+                        || grade == Grade.FAIL) {
+                    return "Increased scholarship denied: bad grades in current semester.";
                 }
             }
         }
 
         if (!hasCurrentSemesterGrades) {
-            return "Increased scholarship denied: no grades in the current semester.";
+            return "Increased scholarship denied: no grades in current semester.";
         }
 
         if (retakes.isEmpty()) {
             return "Increased scholarship possible. No retakes found.";
         } else {
-            return "Increased scholarship possible, BUT retakes exist. A responsible person should review them. " + getRetakesInfo();
+            return "Increased scholarship possible, BUT retakes exist. " + getRetakesInfo();
         }
     }
 }
