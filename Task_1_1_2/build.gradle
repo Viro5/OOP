@@ -32,8 +32,12 @@ jacocoTestReport {
         xml.required = true
         html.required = true
     }
-}
-
-run {
-    standardInput = System.in
+    // Исключаем Main, чтобы он не портил статистику (там только вызов Game)
+    afterEvaluate {
+        classDirectories.setFrom(files(classDirectories.files.collect {
+            fileTree(dir: it, exclude: [
+                    '**/Main.class'
+            ])
+        }))
+    }
 }
