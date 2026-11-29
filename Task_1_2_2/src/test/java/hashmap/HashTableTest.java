@@ -7,7 +7,6 @@ import java.util.Map;
 import java.util.NoSuchElementException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -46,7 +45,6 @@ public class HashTableTest {
         hashTable.update("one", 1.0);
         assertEquals(1.0, hashTable.get("one"));
 
-        // Проверка выброса исключения при обновлении несуществующего ключа
         assertThrows(NoSuchElementException.class, () -> {
             hashTable.update("missing", 42);
         });
@@ -90,7 +88,6 @@ public class HashTableTest {
 
     @Test
     public void testResizeAndCollisions() {
-        // Добавляем много элементов для вызова re-hashing и создания коллизий
         for (int i = 0; i < 100; i++) {
             hashTable.put("key" + i, i);
         }
@@ -140,7 +137,6 @@ public class HashTableTest {
         Iterator<MapEntry<String, Number>> iterator = hashTable.iterator();
         assertTrue(iterator.hasNext());
 
-        // Модифицируем таблицу во время итерации
         hashTable.put("C", 3);
 
         assertThrows(ConcurrentModificationException.class, () -> {
@@ -211,30 +207,24 @@ public class HashTableTest {
         assertEquals("key", entry.getKey());
         assertEquals(1, entry.getValue());
 
-        // Проверяем setValue (он возвращает старое значение)
         Number oldValue = entry.setValue(2);
         assertEquals(1, oldValue);
         assertEquals(2, entry.getValue());
 
-        // Проверяем equals
         MapEntry<String, Number> sameEntry = new MapEntry<>("key", 2);
         MapEntry<String, Number> diffKeyEntry = new MapEntry<>("other", 2);
 
         assertEquals(entry, sameEntry);
-        assertEquals(entry, entry); // Проверка на самого себя
+        assertEquals(entry, entry);
         assertNotEquals(entry, diffKeyEntry);
 
-        // Перенесли объявление поближе к использованию, чтобы Checkstyle не ругался
         MapEntry<String, Number> diffValueEntry = new MapEntry<>("key", 3);
         assertNotEquals(entry, diffValueEntry);
 
         assertNotEquals(entry, null);
-        assertNotEquals(entry, new Object()); // Проверка на другой тип
+        assertNotEquals(entry, new Object());
 
-        // Проверяем hashCode
         assertEquals(entry.hashCode(), sameEntry.hashCode());
-
-        // Проверяем toString
         assertEquals("key=2", entry.toString());
     }
 
@@ -243,15 +233,12 @@ public class HashTableTest {
         hashTable.put("A", 1);
         hashTable.put("B", 2);
 
-        // Проверка keySet
         assertTrue(hashTable.keySet().contains("A"));
         assertEquals(2, hashTable.keySet().size());
 
-        // Проверка values
         assertTrue(hashTable.values().contains(1));
         assertEquals(2, hashTable.values().size());
 
-        // Проверка entrySet
         assertEquals(2, hashTable.entrySet().size());
         boolean found = false;
         for (Map.Entry<String, Number> entry : hashTable.entrySet()) {
