@@ -219,12 +219,15 @@ public class HashTableTest {
         // Проверяем equals
         MapEntry<String, Number> sameEntry = new MapEntry<>("key", 2);
         MapEntry<String, Number> diffKeyEntry = new MapEntry<>("other", 2);
-        MapEntry<String, Number> diffValueEntry = new MapEntry<>("key", 3);
 
         assertEquals(entry, sameEntry);
         assertEquals(entry, entry); // Проверка на самого себя
         assertNotEquals(entry, diffKeyEntry);
+
+        // Перенесли объявление поближе к использованию, чтобы Checkstyle не ругался
+        MapEntry<String, Number> diffValueEntry = new MapEntry<>("key", 3);
         assertNotEquals(entry, diffValueEntry);
+
         assertNotEquals(entry, null);
         assertNotEquals(entry, new Object()); // Проверка на другой тип
 
