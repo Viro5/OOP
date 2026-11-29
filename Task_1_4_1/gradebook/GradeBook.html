@@ -122,22 +122,22 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#calculateAverageScore()" class="member-name-link">calculateAverageScore</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">1.</div>
+<div class="block">Текущий средний балл.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canGetIncreasedScholarship()" class="member-name-link">canGetIncreasedScholarship</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">4.</div>
+<div class="block">Повышенная стипендия.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canGetRedDiploma()" class="member-name-link">canGetRedDiploma</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">3.</div>
+<div class="block">Прогноз на красный диплом.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canTransferToBudget()" class="member-name-link">canTransferToBudget</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">2.</div>
+<div class="block">Возможность перевода на бюджет.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#processRetake(java.lang.String,int,gradebook.Grade)" class="member-name-link">processRetake</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;subjectName,
@@ -200,8 +200,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">processRetake</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;subjectName,
  int&nbsp;semester,
  <a href="Grade.html" title="enum class in gradebook">Grade</a>&nbsp;newGrade)</span></div>
-<div class="block">Оформить пересдачу. Находит запись в зачетке, меняет оценку
-и сохраняет историю пересдачи.</div>
+<div class="block">Оформить пересдачу.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>subjectName</code> - название предмета</dd>
+<dd><code>semester</code> - семестр</dd>
+<dd><code>newGrade</code> - новая оценка</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -226,7 +231,7 @@ loadScripts(document, 'script');</script>
 <h3>calculateAverageScore</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">calculateAverageScore</span>()</div>
-<div class="block">1. Текущий средний балл + инфо о пересдачах.</div>
+<div class="block">Текущий средний балл.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>строка с результатом</dd>
@@ -239,7 +244,7 @@ loadScripts(document, 'script');</script>
 <h3>canTransferToBudget</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">canTransferToBudget</span>()</div>
-<div class="block">2. Перевод на бюджет.</div>
+<div class="block">Возможность перевода на бюджет.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>строка с результатом</dd>
@@ -252,7 +257,7 @@ loadScripts(document, 'script');</script>
 <h3>canGetRedDiploma</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">canGetRedDiploma</span>()</div>
-<div class="block">3. Красный диплом.</div>
+<div class="block">Прогноз на красный диплом.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>строка с результатом</dd>
@@ -265,7 +270,7 @@ loadScripts(document, 'script');</script>
 <h3>canGetIncreasedScholarship</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">canGetIncreasedScholarship</span>()</div>
-<div class="block">4. Повышенная стипендия.</div>
+<div class="block">Повышенная стипендия.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>строка с результатом</dd>
