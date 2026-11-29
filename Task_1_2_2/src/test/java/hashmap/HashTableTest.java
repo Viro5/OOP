@@ -5,15 +5,9 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.NoSuchElementException;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Юнит-тесты для проверки класса HashTable.
@@ -29,23 +23,23 @@ public class HashTableTest {
 
     @Test
     public void testPutAndGet() {
-        assertTrue(hashTable.isEmpty());
+        Assertions.assertTrue(hashTable.isEmpty());
         hashTable.put("one", 1);
         hashTable.put("two", 2.0);
 
-        assertEquals(2, hashTable.size());
-        assertEquals(1, hashTable.get("one"));
-        assertEquals(2.0, hashTable.get("two"));
-        assertNull(hashTable.get("nonexistent"));
+        Assertions.assertEquals(2, hashTable.size());
+        Assertions.assertEquals(1, hashTable.get("one"));
+        Assertions.assertEquals(2.0, hashTable.get("two"));
+        Assertions.assertNull(hashTable.get("nonexistent"));
     }
 
     @Test
     public void testUpdate() {
         hashTable.put("one", 1);
         hashTable.update("one", 1.0);
-        assertEquals(1.0, hashTable.get("one"));
+        Assertions.assertEquals(1.0, hashTable.get("one"));
 
-        assertThrows(NoSuchElementException.class, () -> {
+        Assertions.assertThrows(NoSuchElementException.class, () -> {
             hashTable.update("missing", 42);
         });
     }
@@ -55,35 +49,35 @@ public class HashTableTest {
         hashTable.put("test", 100);
         hashTable.put("another", 200);
 
-        assertTrue(hashTable.containsKey("test"));
-        assertFalse(hashTable.containsKey("other"));
+        Assertions.assertTrue(hashTable.containsKey("test"));
+        Assertions.assertFalse(hashTable.containsKey("other"));
 
-        assertTrue(hashTable.containsValue(100));
-        assertFalse(hashTable.containsValue(999));
+        Assertions.assertTrue(hashTable.containsValue(100));
+        Assertions.assertFalse(hashTable.containsValue(999));
     }
 
     @Test
     public void testRemove() {
         hashTable.put("a", 10);
         hashTable.put("b", 20);
-        assertEquals(2, hashTable.size());
+        Assertions.assertEquals(2, hashTable.size());
 
         Integer removed = (Integer) hashTable.remove("a");
-        assertEquals(10, removed);
-        assertEquals(1, hashTable.size());
-        assertFalse(hashTable.containsKey("a"));
-        assertNull(hashTable.remove("nonexistent"));
+        Assertions.assertEquals(10, removed);
+        Assertions.assertEquals(1, hashTable.size());
+        Assertions.assertFalse(hashTable.containsKey("a"));
+        Assertions.assertNull(hashTable.remove("nonexistent"));
     }
 
     @Test
     public void testNullKey() {
         hashTable.put(null, 999);
-        assertTrue(hashTable.containsKey(null));
-        assertEquals(999, hashTable.get(null));
+        Assertions.assertTrue(hashTable.containsKey(null));
+        Assertions.assertEquals(999, hashTable.get(null));
 
         hashTable.remove(null);
-        assertFalse(hashTable.containsKey(null));
-        assertNull(hashTable.get(null));
+        Assertions.assertFalse(hashTable.containsKey(null));
+        Assertions.assertNull(hashTable.get(null));
     }
 
     @Test
@@ -92,9 +86,9 @@ public class HashTableTest {
             hashTable.put("key" + i, i);
         }
 
-        assertEquals(100, hashTable.size());
+        Assertions.assertEquals(100, hashTable.size());
         for (int i = 0; i < 100; i++) {
-            assertEquals(i, hashTable.get("key" + i));
+            Assertions.assertEquals(i, hashTable.get("key" + i));
         }
     }
 
@@ -105,11 +99,11 @@ public class HashTableTest {
 
         int count = 0;
         for (MapEntry<String, Number> entry : hashTable) {
-            assertNotNull(entry.getKey());
-            assertNotNull(entry.getValue());
+            Assertions.assertNotNull(entry.getKey());
+            Assertions.assertNotNull(entry.getValue());
             count++;
         }
-        assertEquals(2, count);
+        Assertions.assertEquals(2, count);
     }
 
     @Test
@@ -124,9 +118,9 @@ public class HashTableTest {
                 iterator.remove();
             }
         }
-        assertEquals(1, hashTable.size());
-        assertFalse(hashTable.containsKey("A"));
-        assertTrue(hashTable.containsKey("B"));
+        Assertions.assertEquals(1, hashTable.size());
+        Assertions.assertFalse(hashTable.containsKey("A"));
+        Assertions.assertTrue(hashTable.containsKey("B"));
     }
 
     @Test
@@ -135,11 +129,11 @@ public class HashTableTest {
         hashTable.put("B", 2);
 
         Iterator<MapEntry<String, Number>> iterator = hashTable.iterator();
-        assertTrue(iterator.hasNext());
+        Assertions.assertTrue(iterator.hasNext());
 
         hashTable.put("C", 3);
 
-        assertThrows(ConcurrentModificationException.class, () -> {
+        Assertions.assertThrows(ConcurrentModificationException.class, () -> {
             iterator.next();
         });
     }
@@ -152,23 +146,23 @@ public class HashTableTest {
         t1.put("x", 10);
         t2.put("x", 10);
 
-        assertEquals(t1, t2);
-        assertEquals(t1.hashCode(), t2.hashCode());
+        Assertions.assertEquals(t1, t2);
+        Assertions.assertEquals(t1.hashCode(), t2.hashCode());
 
         t2.put("y", 20);
-        assertNotEquals(t1, t2);
+        Assertions.assertNotEquals(t1, t2);
 
-        assertEquals(t1, t1);
-        assertNotEquals(t1, null);
-        assertNotEquals(t1, new Object());
-        assertNotEquals(t1, new HashMap<>());
+        Assertions.assertEquals(t1, t1);
+        Assertions.assertNotEquals(t1, null);
+        Assertions.assertNotEquals(t1, new Object());
+        Assertions.assertNotEquals(t1, new HashMap<>());
     }
 
     @Test
     public void testToString() {
         hashTable.put("key", 123);
         String str = hashTable.toString();
-        assertTrue(str.contains("key=123"));
+        Assertions.assertTrue(str.contains("key=123"));
     }
 
     @Test
@@ -177,55 +171,55 @@ public class HashTableTest {
         hashTable.put("B", 2);
         hashTable.clear();
 
-        assertTrue(hashTable.isEmpty());
-        assertEquals(0, hashTable.size());
+        Assertions.assertTrue(hashTable.isEmpty());
+        Assertions.assertEquals(0, hashTable.size());
 
         Map<String, Number> map = new HashMap<>();
         map.put("C", 3);
         map.put("D", 4);
         hashTable.putAll(map);
 
-        assertEquals(2, hashTable.size());
-        assertEquals(3, hashTable.get("C"));
-        assertEquals(4, hashTable.get("D"));
+        Assertions.assertEquals(2, hashTable.size());
+        Assertions.assertEquals(3, hashTable.get("C"));
+        Assertions.assertEquals(4, hashTable.get("D"));
     }
 
     @Test
     public void testConstructorsAndExceptions() {
-        assertThrows(IllegalArgumentException.class, () -> new HashTable<>(-1, 0.75f));
-        assertThrows(IllegalArgumentException.class, () -> new HashTable<>(16, -1.0f));
-        assertThrows(IllegalArgumentException.class, () -> new HashTable<>(16, Float.NaN));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> new HashTable<>(-1, 0.75f));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> new HashTable<>(16, -1.0f));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> new HashTable<>(16, Float.NaN));
 
         HashTable<String, Number> customTable = new HashTable<>(32, 0.5f);
-        assertTrue(customTable.isEmpty());
+        Assertions.assertTrue(customTable.isEmpty());
     }
 
     @Test
     public void testMapEntryMethods() {
         MapEntry<String, Number> entry = new MapEntry<>("key", 1);
 
-        assertEquals("key", entry.getKey());
-        assertEquals(1, entry.getValue());
+        Assertions.assertEquals("key", entry.getKey());
+        Assertions.assertEquals(1, entry.getValue());
 
         Number oldValue = entry.setValue(2);
-        assertEquals(1, oldValue);
-        assertEquals(2, entry.getValue());
+        Assertions.assertEquals(1, oldValue);
+        Assertions.assertEquals(2, entry.getValue());
 
         MapEntry<String, Number> sameEntry = new MapEntry<>("key", 2);
         MapEntry<String, Number> diffKeyEntry = new MapEntry<>("other", 2);
 
-        assertEquals(entry, sameEntry);
-        assertEquals(entry, entry);
-        assertNotEquals(entry, diffKeyEntry);
+        Assertions.assertEquals(entry, sameEntry);
+        Assertions.assertEquals(entry, entry);
+        Assertions.assertNotEquals(entry, diffKeyEntry);
 
         MapEntry<String, Number> diffValueEntry = new MapEntry<>("key", 3);
-        assertNotEquals(entry, diffValueEntry);
+        Assertions.assertNotEquals(entry, diffValueEntry);
 
-        assertNotEquals(entry, null);
-        assertNotEquals(entry, new Object());
+        Assertions.assertNotEquals(entry, null);
+        Assertions.assertNotEquals(entry, new Object());
 
-        assertEquals(entry.hashCode(), sameEntry.hashCode());
-        assertEquals("key=2", entry.toString());
+        Assertions.assertEquals(entry.hashCode(), sameEntry.hashCode());
+        Assertions.assertEquals("key=2", entry.toString());
     }
 
     @Test
@@ -233,19 +227,19 @@ public class HashTableTest {
         hashTable.put("A", 1);
         hashTable.put("B", 2);
 
-        assertTrue(hashTable.keySet().contains("A"));
-        assertEquals(2, hashTable.keySet().size());
+        Assertions.assertTrue(hashTable.keySet().contains("A"));
+        Assertions.assertEquals(2, hashTable.keySet().size());
 
-        assertTrue(hashTable.values().contains(1));
-        assertEquals(2, hashTable.values().size());
+        Assertions.assertTrue(hashTable.values().contains(1));
+        Assertions.assertEquals(2, hashTable.values().size());
 
-        assertEquals(2, hashTable.entrySet().size());
+        Assertions.assertEquals(2, hashTable.entrySet().size());
         boolean found = false;
         for (Map.Entry<String, Number> entry : hashTable.entrySet()) {
             if (entry.getKey().equals("A") && entry.getValue().equals(1)) {
                 found = true;
             }
         }
-        assertTrue(found);
+        Assertions.assertTrue(found);
     }
 }
