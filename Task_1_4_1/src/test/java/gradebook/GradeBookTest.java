@@ -15,31 +15,26 @@ class GradeBookTest {
     }
 
     @Test
-    void testAverageScoreAndRetakes() {
+    void testAverageScore() {
         gradeBook.addRecord(new SubjectRecord("Math", ControlType.EXAM, 1, Grade.EXCELLENT));
         gradeBook.addRecord(new SubjectRecord("Physics", ControlType.EXAM, 1, Grade.GOOD));
+        gradeBook.addRecord(new SubjectRecord("PE", ControlType.PASS, 1, Grade.PASS));
 
-        String res1 = gradeBook.calculateAverageScore();
-        Assertions.assertTrue(res1.contains("Average score: 4.50"));
-        Assertions.assertTrue(res1.contains("No retakes found"));
-
-        gradeBook.processRetake("Physics", 1, Grade.EXCELLENT);
-        String res2 = gradeBook.calculateAverageScore();
-        Assertions.assertTrue(res2.contains("Average score: 5.00"));
-        Assertions.assertTrue(res2.contains("Retakes found"));
-        Assertions.assertTrue(res2.contains("Physics (1 sem): GOOD->EXCELLENT"));
+        AverageScoreResult result = gradeBook.calculateAverageScore();
+        Assertions.assertEquals(4.5, result.getAverageScore(), 0.001);
+        Assertions.assertTrue(result.getMessages().isEmpty());
     }
 
     @Test
-    void testTransferToBudget() {
-        gradeBook.addRecord(new SubjectRecord("Math", ControlType.EXAM, 5, Grade.EXCELLENT));
-
-        String res1 = gradeBook.canTransferToBudget();
-        Assertions.assertTrue(res1.contains("Transfer possible. No retakes found."));
-
+    void testTransferToBudgetWithRetake() {
+        gradeBook.addRecord(new SubjectRecord("Math", ControlType.EXAM, 5, Grade.SATISFACTORY));
         gradeBook.processRetake("Math", 5, Grade.EXCELLENT);
-        String res2 = gradeBook.canTransferToBudget();
-        Assertions.assertTrue(res2.contains("Transfer possible, BUT retakes exist"));
+
+        CheckResult result = gradeBook.canTransferToBudget();
+        Assertions.assertTrue(result.isPassed());
+        // Проверяем, что появилось предупреждение о пересдаче
+        Assertions.assertTrue(result.getMessages().stream()
+                .anyMatch(m -> m.contains("Retakes exist")));
     }
 
     @Test
@@ -50,22 +45,25 @@ class GradeBookTest {
         gradeBook.addRecord(new SubjectRecord("D", ControlType.EXAM, 1, Grade.GOOD));
         gradeBook.addRecord(new SubjectRecord("VKR", ControlType.VKR, 8, Grade.EXCELLENT));
 
-        String res = gradeBook.canGetRedDiploma();
-        Assertions.assertTrue(res.contains("Red diploma possible. No retakes found."));
+        CheckResult result = gradeBook.canGetRedDiploma();
+        Assertions.assertTrue(result.isPassed());
+    }
+
+    @Test
+    void testNoRedDiplomaDueToSatisfactory() {
+        gradeBook.addRecord(new SubjectRecord("A", ControlType.EXAM, 1, Grade.SATISFACTORY));
+        gradeBook.addRecord(new SubjectRecord("VKR", ControlType.VKR, 8, Grade.EXCELLENT));
+
+        CheckResult result = gradeBook.canGetRedDiploma();
+        Assertions.assertFalse(result.isPassed());
     }
 
     @Test
     void testIncreasedScholarship() {
         gradeBook.addRecord(new SubjectRecord("Math", ControlType.EXAM, 5, Grade.EXCELLENT));
+        Assertions.assertTrue(gradeBook.canGetIncreasedScholarship().isPassed());
 
-        String res = gradeBook.canGetIncreasedScholarship();
-        Assertions.assertTrue(res.contains("Increased scholarship possible. No retakes found."));
-    }
-
-    @Test
-    void testRetakeToString() {
-        Retake retake = new Retake("Math", 5, Grade.SATISFACTORY, Grade.EXCELLENT);
-        Assertions.assertEquals("Retake for 'Math' (5 semester): SATISFACTORY -> EXCELLENT",
-                retake.toString());
+        gradeBook.addRecord(new SubjectRecord("Physics", ControlType.EXAM, 5, Grade.SATISFACTORY));
+        Assertions.assertFalse(gradeBook.canGetIncreasedScholarship().isPassed());
     }
 }
