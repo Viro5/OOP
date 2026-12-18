@@ -2,6 +2,7 @@ package gradebook;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Электронная зачетная книжка.
@@ -54,18 +55,16 @@ public class GradeBook {
     }
 
     /**
-     * Текущий средний балл.
+     * Текущий средний балл (через Stream API).
      */
     public AverageScoreResult calculateAverageScore() {
-        double sum = 0;
-        int count = 0;
-        for (SubjectRecord record : records) {
-            if (record.getGrade().getNumericValue() > 0) {
-                sum += record.getGrade().getNumericValue();
-                count++;
-            }
-        }
-        double avg = count == 0 ? 0 : sum / count;
+        double avg = records.stream()
+                .map(SubjectRecord::getGrade)
+                .filter(g -> g.getNumericValue() > 0)
+                .mapToInt(Grade::getNumericValue)
+                .average()
+                .orElse(0.0);
+
         return new AverageScoreResult(avg, getRetakesWarnings());
     }
 
@@ -74,7 +73,8 @@ public class GradeBook {
      */
     public CheckResult canTransferToBudget() {
         if (!isPaidEducation) {
-            return new CheckResult(false, List.of("Transfer is not applicable (already on budget)."));
+            return new CheckResult(false, CheckStatus.TRANSFER_NOT_APPLICABLE,
+                    List.of("Transfer is not applicable (already on budget)."));
         }
 
         int lastSession = currentSemester;
@@ -86,13 +86,14 @@ public class GradeBook {
                 .anyMatch(r -> r.getGrade() == Grade.SATISFACTORY);
 
         if (hasSatisfactory) {
-            return new CheckResult(false, List.of("Transfer denied: satisfactory grade in exams."));
+            return new CheckResult(false, CheckStatus.TRANSFER_DENIED_SATISFACTORY,
+                    List.of("Transfer denied: satisfactory grade in exams."));
         }
 
         List<String> messages = new ArrayList<>();
         messages.add("Transfer possible.");
         messages.addAll(getRetakesWarnings());
-        return new CheckResult(true, messages);
+        return new CheckResult(true, CheckStatus.TRANSFER_POSSIBLE, messages);
     }
 
     /**
@@ -100,7 +101,8 @@ public class GradeBook {
      */
     public CheckResult canGetRedDiploma() {
         if (records.stream().anyMatch(r -> r.getGrade() == Grade.SATISFACTORY)) {
-            return new CheckResult(false, List.of("Red diploma denied: satisfactory grade found."));
+            return new CheckResult(false, CheckStatus.RED_DIPLOMA_DENIED_SATISFACTORY,
+                    List.of("Red diploma denied: satisfactory grade found."));
         }
 
         List<SubjectRecord> gradedRecords = records.stream()
@@ -108,7 +110,8 @@ public class GradeBook {
                 .toList();
 
         if (gradedRecords.isEmpty()) {
-            return new CheckResult(false, List.of("Red diploma denied: no grades."));
+            return new CheckResult(false, CheckStatus.RED_DIPLOMA_DENIED_NO_GRADES,
+                    List.of("Red diploma denied: no grades."));
         }
 
         long excellentCount = gradedRecords.stream()
@@ -117,8 +120,8 @@ public class GradeBook {
 
         double excellentPercent = (double) excellentCount / gradedRecords.size() * 100;
         if (excellentPercent < 75.0) {
-            return new CheckResult(false, List.of(
-                    String.format(java.util.Locale.US,
+            return new CheckResult(false, CheckStatus.RED_DIPLOMA_DENIED_LOW_EXCELLENT_PERCENT,
+                    List.of(String.format(Locale.US,
                             "Red diploma denied: only %.1f%% of excellent grades.", excellentPercent)));
         }
 
@@ -127,13 +130,14 @@ public class GradeBook {
                         && r.getGrade() == Grade.EXCELLENT);
 
         if (!hasExcellentVkr) {
-            return new CheckResult(false, List.of("Red diploma denied: VKR is not excellent."));
+            return new CheckResult(false, CheckStatus.RED_DIPLOMA_DENIED_VKR_NOT_EXCELLENT,
+                    List.of("Red diploma denied: VKR is not excellent."));
         }
 
         List<String> messages = new ArrayList<>();
         messages.add("Red diploma possible.");
         messages.addAll(getRetakesWarnings());
-        return new CheckResult(true, messages);
+        return new CheckResult(true, CheckStatus.RED_DIPLOMA_POSSIBLE, messages);
     }
 
     /**
@@ -144,7 +148,8 @@ public class GradeBook {
                 .anyMatch(r -> r.getSemester() == currentSemester);
 
         if (!hasCurrentSemesterGrades) {
-            return new CheckResult(false, List.of("Scholarship denied: no grades this semester."));
+            return new CheckResult(false, CheckStatus.SCHOLARSHIP_DENIED_NO_GRADES,
+                    List.of("Scholarship denied: no grades this semester."));
         }
 
         boolean hasBadGrades = records.stream()
@@ -154,12 +159,13 @@ public class GradeBook {
                         || r.getGrade() == Grade.FAIL);
 
         if (hasBadGrades) {
-            return new CheckResult(false, List.of("Scholarship denied: bad grades this semester."));
+            return new CheckResult(false, CheckStatus.SCHOLARSHIP_DENIED_BAD_GRADES,
+                    List.of("Scholarship denied: bad grades this semester."));
         }
 
         List<String> messages = new ArrayList<>();
         messages.add("Scholarship possible.");
         messages.addAll(getRetakesWarnings());
-        return new CheckResult(true, messages);
+        return new CheckResult(true, CheckStatus.SCHOLARSHIP_POSSIBLE, messages);
     }
 }
