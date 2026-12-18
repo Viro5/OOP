@@ -121,8 +121,10 @@ public class GradeBook {
         double excellentPercent = (double) excellentCount / gradedRecords.size() * 100;
         if (excellentPercent < 75.0) {
             return new CheckResult(false, CheckStatus.RED_DIPLOMA_DENIED_LOW_EXCELLENT_PERCENT,
-                    List.of(String.format(Locale.US,
-                            "Red diploma denied: only %.1f%% of excellent grades.", excellentPercent)));
+                    List.of(String.format(
+                            Locale.US,
+                            "Red diploma denied: only %.1f%% of excellent grades.",
+                            excellentPercent)));
         }
 
         boolean hasExcellentVkr = gradedRecords.stream()

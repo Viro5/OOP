@@ -10,6 +10,13 @@ public class CheckResult {
     private final CheckStatus status;
     private final List<String> messages;
 
+    /**
+     * Создаёт результат проверки.
+     *
+     * @param passed   успешна ли проверка
+     * @param status   типизированный статус проверки
+     * @param messages сообщения для вывода пользователю
+     */
     public CheckResult(boolean passed, CheckStatus status, List<String> messages) {
         this.passed = passed;
         this.status = status;
