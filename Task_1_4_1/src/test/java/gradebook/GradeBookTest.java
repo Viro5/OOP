@@ -32,9 +32,28 @@ class GradeBookTest {
 
         CheckResult result = gradeBook.canTransferToBudget();
         Assertions.assertTrue(result.isPassed());
+        Assertions.assertEquals(CheckStatus.TRANSFER_POSSIBLE, result.getStatus());
         // Проверяем, что появилось предупреждение о пересдаче
         Assertions.assertTrue(result.getMessages().stream()
                 .anyMatch(m -> m.contains("Retakes exist")));
+    }
+
+    @Test
+    void testTransferToBudgetNotApplicable() {
+        gradeBook.setPaidEducation(false);
+
+        CheckResult result = gradeBook.canTransferToBudget();
+        Assertions.assertFalse(result.isPassed());
+        Assertions.assertEquals(CheckStatus.TRANSFER_NOT_APPLICABLE, result.getStatus());
+    }
+
+    @Test
+    void testTransferToBudgetDeniedSatisfactory() {
+        gradeBook.addRecord(new SubjectRecord("Math", ControlType.EXAM, 5, Grade.SATISFACTORY));
+
+        CheckResult result = gradeBook.canTransferToBudget();
+        Assertions.assertFalse(result.isPassed());
+        Assertions.assertEquals(CheckStatus.TRANSFER_DENIED_SATISFACTORY, result.getStatus());
     }
 
     @Test
@@ -47,6 +66,7 @@ class GradeBookTest {
 
         CheckResult result = gradeBook.canGetRedDiploma();
         Assertions.assertTrue(result.isPassed());
+        Assertions.assertEquals(CheckStatus.RED_DIPLOMA_POSSIBLE, result.getStatus());
     }
 
     @Test
@@ -56,14 +76,26 @@ class GradeBookTest {
 
         CheckResult result = gradeBook.canGetRedDiploma();
         Assertions.assertFalse(result.isPassed());
+        Assertions.assertEquals(CheckStatus.RED_DIPLOMA_DENIED_SATISFACTORY, result.getStatus());
+    }
+
+    @Test
+    void testNoRedDiplomaDueToNoGrades() {
+        CheckResult result = gradeBook.canGetRedDiploma();
+        Assertions.assertFalse(result.isPassed());
+        Assertions.assertEquals(CheckStatus.RED_DIPLOMA_DENIED_NO_GRADES, result.getStatus());
     }
 
     @Test
     void testIncreasedScholarship() {
         gradeBook.addRecord(new SubjectRecord("Math", ControlType.EXAM, 5, Grade.EXCELLENT));
         Assertions.assertTrue(gradeBook.canGetIncreasedScholarship().isPassed());
+        Assertions.assertEquals(CheckStatus.SCHOLARSHIP_POSSIBLE,
+                gradeBook.canGetIncreasedScholarship().getStatus());
 
         gradeBook.addRecord(new SubjectRecord("Physics", ControlType.EXAM, 5, Grade.SATISFACTORY));
-        Assertions.assertFalse(gradeBook.canGetIncreasedScholarship().isPassed());
+        CheckResult denied = gradeBook.canGetIncreasedScholarship();
+        Assertions.assertFalse(denied.isPassed());
+        Assertions.assertEquals(CheckStatus.SCHOLARSHIP_DENIED_BAD_GRADES, denied.getStatus());
     }
 }
