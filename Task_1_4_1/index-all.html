@@ -49,7 +49,7 @@ loadScripts(document, 'script');</script>
 <div class="header">
 <h1>Index</h1>
 </div>
-<a href="#I:A">A</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:O">O</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a>
+<a href="#I:A">A</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:O">O</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a>
 <h2 class="title" id="I:A">A</h2>
 <dl class="index">
 <dt><a href="gradebook/GradeBook.html#addRecord(gradebook.SubjectRecord)" class="member-name-link">addRecord(SubjectRecord)</a> - Method in class gradebook.<a href="gradebook/GradeBook.html" title="class in gradebook">GradeBook</a></dt>
@@ -58,12 +58,18 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Задание.</div>
 </dd>
+<dt><a href="gradebook/AverageScoreResult.html" class="type-name-link" title="class in gradebook">AverageScoreResult</a> - Class in <a href="gradebook/package-summary.html">gradebook</a></dt>
+<dd>
+<div class="block">Результат расчёта среднего балла.</div>
+</dd>
+<dt><a href="gradebook/AverageScoreResult.html#%3Cinit%3E(double,java.util.List)" class="member-name-link">AverageScoreResult(double, List)</a> - Constructor for class gradebook.<a href="gradebook/AverageScoreResult.html" title="class in gradebook">AverageScoreResult</a></dt>
+<dd>&nbsp;</dd>
 </dl>
 <h2 class="title" id="I:C">C</h2>
 <dl class="index">
 <dt><a href="gradebook/GradeBook.html#calculateAverageScore()" class="member-name-link">calculateAverageScore()</a> - Method in class gradebook.<a href="gradebook/GradeBook.html" title="class in gradebook">GradeBook</a></dt>
 <dd>
-<div class="block">Текущий средний балл.</div>
+<div class="block">Текущий средний балл (через Stream API).</div>
 </dd>
 <dt><a href="gradebook/GradeBook.html#canGetIncreasedScholarship()" class="member-name-link">canGetIncreasedScholarship()</a> - Method in class gradebook.<a href="gradebook/GradeBook.html" title="class in gradebook">GradeBook</a></dt>
 <dd>
@@ -76,6 +82,18 @@ loadScripts(document, 'script');</script>
 <dt><a href="gradebook/GradeBook.html#canTransferToBudget()" class="member-name-link">canTransferToBudget()</a> - Method in class gradebook.<a href="gradebook/GradeBook.html" title="class in gradebook">GradeBook</a></dt>
 <dd>
 <div class="block">Возможность перевода на бюджет.</div>
+</dd>
+<dt><a href="gradebook/CheckResult.html" class="type-name-link" title="class in gradebook">CheckResult</a> - Class in <a href="gradebook/package-summary.html">gradebook</a></dt>
+<dd>
+<div class="block">Результат проверки: типизированный статус, флаг успеха и сообщения для вывода.</div>
+</dd>
+<dt><a href="gradebook/CheckResult.html#%3Cinit%3E(boolean,gradebook.CheckStatus,java.util.List)" class="member-name-link">CheckResult(boolean, CheckStatus, List)</a> - Constructor for class gradebook.<a href="gradebook/CheckResult.html" title="class in gradebook">CheckResult</a></dt>
+<dd>
+<div class="block">Создаёт результат проверки.</div>
+</dd>
+<dt><a href="gradebook/CheckStatus.html" class="type-name-link" title="enum class in gradebook">CheckStatus</a> - Enum Class in <a href="gradebook/package-summary.html">gradebook</a></dt>
+<dd>
+<div class="block">Статус проверки (типизированное состояние вместо строк).</div>
 </dd>
 <dt><a href="gradebook/ControlType.html#COLLOQUIUM" class="member-name-link">COLLOQUIUM</a> - Enum constant in enum class gradebook.<a href="gradebook/ControlType.html" title="enum class in gradebook">ControlType</a></dt>
 <dd>
@@ -117,15 +135,23 @@ loadScripts(document, 'script');</script>
 </dl>
 <h2 class="title" id="I:G">G</h2>
 <dl class="index">
+<dt><a href="gradebook/AverageScoreResult.html#getAverageScore()" class="member-name-link">getAverageScore()</a> - Method in class gradebook.<a href="gradebook/AverageScoreResult.html" title="class in gradebook">AverageScoreResult</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="gradebook/SubjectRecord.html#getControlType()" class="member-name-link">getControlType()</a> - Method in class gradebook.<a href="gradebook/SubjectRecord.html" title="class in gradebook">SubjectRecord</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="gradebook/SubjectRecord.html#getGrade()" class="member-name-link">getGrade()</a> - Method in class gradebook.<a href="gradebook/SubjectRecord.html" title="class in gradebook">SubjectRecord</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="gradebook/AverageScoreResult.html#getMessages()" class="member-name-link">getMessages()</a> - Method in class gradebook.<a href="gradebook/AverageScoreResult.html" title="class in gradebook">AverageScoreResult</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="gradebook/CheckResult.html#getMessages()" class="member-name-link">getMessages()</a> - Method in class gradebook.<a href="gradebook/CheckResult.html" title="class in gradebook">CheckResult</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="gradebook/Grade.html#getNumericValue()" class="member-name-link">getNumericValue()</a> - Method in enum class gradebook.<a href="gradebook/Grade.html" title="enum class in gradebook">Grade</a></dt>
 <dd>
 <div class="block">Получить числовое значение оценки.</div>
 </dd>
 <dt><a href="gradebook/SubjectRecord.html#getSemester()" class="member-name-link">getSemester()</a> - Method in class gradebook.<a href="gradebook/SubjectRecord.html" title="class in gradebook">SubjectRecord</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="gradebook/CheckResult.html#getStatus()" class="member-name-link">getStatus()</a> - Method in class gradebook.<a href="gradebook/CheckResult.html" title="class in gradebook">CheckResult</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="gradebook/SubjectRecord.html#getSubjectName()" class="member-name-link">getSubjectName()</a> - Method in class gradebook.<a href="gradebook/SubjectRecord.html" title="class in gradebook">SubjectRecord</a></dt>
 <dd>&nbsp;</dd>
@@ -152,6 +178,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns a hash code value for this object.</div>
 </dd>
+</dl>
+<h2 class="title" id="I:I">I</h2>
+<dl class="index">
+<dt><a href="gradebook/CheckResult.html#isPassed()" class="member-name-link">isPassed()</a> - Method in class gradebook.<a href="gradebook/CheckResult.html" title="class in gradebook">CheckResult</a></dt>
+<dd>&nbsp;</dd>
 </dl>
 <h2 class="title" id="I:N">N</h2>
 <dl class="index">
@@ -192,6 +223,16 @@ loadScripts(document, 'script');</script>
 </dl>
 <h2 class="title" id="I:R">R</h2>
 <dl class="index">
+<dt><a href="gradebook/CheckStatus.html#RED_DIPLOMA_DENIED_LOW_EXCELLENT_PERCENT" class="member-name-link">RED_DIPLOMA_DENIED_LOW_EXCELLENT_PERCENT</a> - Enum constant in enum class gradebook.<a href="gradebook/CheckStatus.html" title="enum class in gradebook">CheckStatus</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="gradebook/CheckStatus.html#RED_DIPLOMA_DENIED_NO_GRADES" class="member-name-link">RED_DIPLOMA_DENIED_NO_GRADES</a> - Enum constant in enum class gradebook.<a href="gradebook/CheckStatus.html" title="enum class in gradebook">CheckStatus</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="gradebook/CheckStatus.html#RED_DIPLOMA_DENIED_SATISFACTORY" class="member-name-link">RED_DIPLOMA_DENIED_SATISFACTORY</a> - Enum constant in enum class gradebook.<a href="gradebook/CheckStatus.html" title="enum class in gradebook">CheckStatus</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="gradebook/CheckStatus.html#RED_DIPLOMA_DENIED_VKR_NOT_EXCELLENT" class="member-name-link">RED_DIPLOMA_DENIED_VKR_NOT_EXCELLENT</a> - Enum constant in enum class gradebook.<a href="gradebook/CheckStatus.html" title="enum class in gradebook">CheckStatus</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="gradebook/CheckStatus.html#RED_DIPLOMA_POSSIBLE" class="member-name-link">RED_DIPLOMA_POSSIBLE</a> - Enum constant in enum class gradebook.<a href="gradebook/CheckStatus.html" title="enum class in gradebook">CheckStatus</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="gradebook/Retake.html" class="type-name-link" title="class in gradebook">Retake</a> - Record Class in <a href="gradebook/package-summary.html">gradebook</a></dt>
 <dd>
 <div class="block">Класс, представляющий пересдачу предмета.</div>
@@ -207,6 +248,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Удовлетворительно.</div>
 </dd>
+<dt><a href="gradebook/CheckStatus.html#SCHOLARSHIP_DENIED_BAD_GRADES" class="member-name-link">SCHOLARSHIP_DENIED_BAD_GRADES</a> - Enum constant in enum class gradebook.<a href="gradebook/CheckStatus.html" title="enum class in gradebook">CheckStatus</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="gradebook/CheckStatus.html#SCHOLARSHIP_DENIED_NO_GRADES" class="member-name-link">SCHOLARSHIP_DENIED_NO_GRADES</a> - Enum constant in enum class gradebook.<a href="gradebook/CheckStatus.html" title="enum class in gradebook">CheckStatus</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="gradebook/CheckStatus.html#SCHOLARSHIP_POSSIBLE" class="member-name-link">SCHOLARSHIP_POSSIBLE</a> - Enum constant in enum class gradebook.<a href="gradebook/CheckStatus.html" title="enum class in gradebook">CheckStatus</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="gradebook/Retake.html#semester()" class="member-name-link">semester()</a> - Method in record class gradebook.<a href="gradebook/Retake.html" title="class in gradebook">Retake</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./gradebook/Retake.html#param-semester"><code>semester</code></a> record component.</div>
@@ -242,6 +289,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns a string representation of this record class.</div>
 </dd>
+<dt><a href="gradebook/CheckStatus.html#TRANSFER_DENIED_SATISFACTORY" class="member-name-link">TRANSFER_DENIED_SATISFACTORY</a> - Enum constant in enum class gradebook.<a href="gradebook/CheckStatus.html" title="enum class in gradebook">CheckStatus</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="gradebook/CheckStatus.html#TRANSFER_NOT_APPLICABLE" class="member-name-link">TRANSFER_NOT_APPLICABLE</a> - Enum constant in enum class gradebook.<a href="gradebook/CheckStatus.html" title="enum class in gradebook">CheckStatus</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="gradebook/CheckStatus.html#TRANSFER_POSSIBLE" class="member-name-link">TRANSFER_POSSIBLE</a> - Enum constant in enum class gradebook.<a href="gradebook/CheckStatus.html" title="enum class in gradebook">CheckStatus</a></dt>
+<dd>&nbsp;</dd>
 </dl>
 <h2 class="title" id="I:U">U</h2>
 <dl class="index">
@@ -252,6 +305,10 @@ loadScripts(document, 'script');</script>
 </dl>
 <h2 class="title" id="I:V">V</h2>
 <dl class="index">
+<dt><a href="gradebook/CheckStatus.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class gradebook.<a href="gradebook/CheckStatus.html" title="enum class in gradebook">CheckStatus</a></dt>
+<dd>
+<div class="block">Returns the enum constant of this class with the specified name.</div>
+</dd>
 <dt><a href="gradebook/ControlType.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class gradebook.<a href="gradebook/ControlType.html" title="enum class in gradebook">ControlType</a></dt>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
@@ -259,6 +316,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="gradebook/Grade.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class gradebook.<a href="gradebook/Grade.html" title="enum class in gradebook">Grade</a></dt>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
+</dd>
+<dt><a href="gradebook/CheckStatus.html#values()" class="member-name-link">values()</a> - Static method in enum class gradebook.<a href="gradebook/CheckStatus.html" title="enum class in gradebook">CheckStatus</a></dt>
+<dd>
+<div class="block">Returns an array containing the constants of this enum class, in
+the order they are declared.</div>
 </dd>
 <dt><a href="gradebook/ControlType.html#values()" class="member-name-link">values()</a> - Static method in enum class gradebook.<a href="gradebook/ControlType.html" title="enum class in gradebook">ControlType</a></dt>
 <dd>
@@ -275,7 +337,7 @@ the order they are declared.</div>
 <div class="block">Защита ВКР.</div>
 </dd>
 </dl>
-<a href="#I:A">A</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:O">O</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a></main>
+<a href="#I:A">A</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:O">O</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a></main>
 </div>
 </body>
 </html>
