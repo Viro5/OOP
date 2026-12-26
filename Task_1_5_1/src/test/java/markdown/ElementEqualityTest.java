@@ -3,8 +3,15 @@ package markdown;
 import markdown.block.Heading;
 import markdown.inline.Text;
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+
+
+
+
+
+
 
 class ElementEqualityTest {
     @Test void differentElementTypesAreNotEqual() {
