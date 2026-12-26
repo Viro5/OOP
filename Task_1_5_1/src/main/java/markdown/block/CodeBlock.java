@@ -52,7 +52,15 @@ public class CodeBlock extends Element {
 
         /** Задаёт необязательное имя языка. */
         public Builder withLanguage(String language) {
-            this.language = Objects.requireNonNull(language, "language");
+            Objects.requireNonNull(language, "language");
+
+            if (language.contains("`")
+                    || language.contains("\n")
+                    || language.contains("\r")) {
+                throw new IllegalArgumentException("Invalid language");
+            }
+
+            this.language = language;
             return this;
         }
 
