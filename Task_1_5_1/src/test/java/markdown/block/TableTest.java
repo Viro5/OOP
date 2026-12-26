@@ -17,7 +17,11 @@ class TableTest {
                 .addRow(2, 2)
                 .build();
 
-        assertEquals("| Index | Random |\n| -----: | ------ |\n|     1 | **8**  |\n|     2 | 2      |",
+        assertEquals(
+                "| Index | Random |\n"
+                        + "| -----: | ------ |\n"
+                        + "|     1 | **8**  |\n"
+                        + "|     2 | 2      |",
                 table.toMarkdown());
     }
 
