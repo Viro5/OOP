@@ -1,17 +1,11 @@
 package markdown.block;
 
-import markdown.inline.Text;
-import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-
-
-
-
-
+import markdown.inline.Text;
+import org.junit.jupiter.api.Test;
 
 class HeadingTest {
     @Test void serializesHeadingLevelsAndInlineContent() {
