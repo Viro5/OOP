@@ -1,8 +1,6 @@
 package markdown.inline;
 
-import java.util.Objects;
-
-import markdown.Element;
+import java.util.Objects;import markdown.Element;
 
 /**
  * Inline-изображение Markdown.

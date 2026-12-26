@@ -3,9 +3,7 @@ package markdown.block;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Objects;
-
-import markdown.Element;
+import java.util.Objects;import markdown.Element;
 import markdown.inline.Text;
 
 /**

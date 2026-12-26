@@ -1,8 +1,6 @@
 package markdown.block;
 
-import java.util.Objects;
-
-import markdown.Element;
+import java.util.Objects;import markdown.Element;
 
 /**
  * Многострочный блок кода Markdown.
