@@ -18,7 +18,7 @@ public class CodeBlock extends Element {
 
     @Override
     public String toMarkdown() {
-        return "```" + language + "\\n" + code + "\\n```";
+        return "```" + language + "\n" + code + "\n```";
     }
 
     @Override
