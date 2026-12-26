@@ -1,11 +1,11 @@
 package markdown.block;
 
-import markdown.Element;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+
+import markdown.Element;
 
 /**
  * Блочная цитата Markdown.
@@ -27,10 +27,14 @@ public class Quote extends Element {
     public String toMarkdown() {
         StringBuilder result = new StringBuilder();
         for (int i = 0; i < content.size(); i++) {
-            if (i > 0) result.append('\n');
+            if (i > 0) {
+                result.append('\n');
+            }
             String[] lines = content.get(i).toMarkdown().split("\\n", -1);
             for (int j = 0; j < lines.length; j++) {
-                if (j > 0) result.append('\n');
+                if (j > 0) {
+                    result.append('\n');
+                }
                 result.append("> ").append(lines[j]);
             }
         }
@@ -39,8 +43,12 @@ public class Quote extends Element {
 
     @Override
     public boolean equals(Object other) {
-        if (this == other) return true;
-        if (other == null || getClass() != other.getClass()) return false;
+        if (this == other) {
+            return true;
+        }
+        if (other == null || getClass() != other.getClass()) {
+            return false;
+        }
         Quote quote = (Quote) other;
         return content.equals(quote.content);
     }

@@ -1,8 +1,8 @@
 package markdown.inline;
 
-import markdown.Element;
-
 import java.util.Objects;
+
+import markdown.Element;
 
 /**
  * Обычный текст и inline-форматирования Markdown.
@@ -35,8 +35,12 @@ public class Text extends Element {
 
     @Override
     public boolean equals(Object other) {
-        if (this == other) return true;
-        if (other == null || getClass() != other.getClass()) return false;
+        if (this == other) {
+            return true;
+        }
+        if (other == null || getClass() != other.getClass()) {
+            return false;
+        }
         Text text = (Text) other;
         return content.equals(text.content);
     }
@@ -48,25 +52,49 @@ public class Text extends Element {
 
     /** Жирный текст: **text**. */
     public static class Bold extends Text {
-        public Bold(String content) { super(content); }
-        @Override public String toMarkdown() { return "**" + getContent() + "**"; }
+        public Bold(String content) {
+            super(content);
+        }
+
+        @Override
+        public String toMarkdown() {
+            return "**" + getContent() + "**";
+        }
     }
 
     /** Курсивный текст: *text*. */
     public static class Italic extends Text {
-        public Italic(String content) { super(content); }
-        @Override public String toMarkdown() { return "*" + getContent() + "*"; }
+        public Italic(String content) {
+            super(content);
+        }
+
+        @Override
+        public String toMarkdown() {
+            return "*" + getContent() + "*";
+        }
     }
 
     /** Зачёркнутый текст: ~~text~~. */
     public static class Strikethrough extends Text {
-        public Strikethrough(String content) { super(content); }
-        @Override public String toMarkdown() { return "~~" + getContent() + "~~"; }
+        public Strikethrough(String content) {
+            super(content);
+        }
+
+        @Override
+        public String toMarkdown() {
+            return "~~" + getContent() + "~~";
+        }
     }
 
     /** Однострочный код: `code`. */
     public static class InlineCode extends Text {
-        public InlineCode(String content) { super(content); }
-        @Override public String toMarkdown() { return "`" + getContent() + "`"; }
+        public InlineCode(String content) {
+            super(content);
+        }
+
+        @Override
+        public String toMarkdown() {
+            return "`" + getContent() + "`";
+        }
     }
 }

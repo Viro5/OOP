@@ -1,8 +1,8 @@
 package markdown.inline;
 
-import markdown.Element;
-
 import java.util.Objects;
+
+import markdown.Element;
 
 /**
  * Inline-изображение Markdown.
@@ -29,10 +29,15 @@ public class Image extends Element {
 
     @Override
     public boolean equals(Object other) {
-        if (this == other) return true;
-        if (other == null || getClass() != other.getClass()) return false;
+        if (this == other) {
+            return true;
+        }
+        if (other == null || getClass() != other.getClass()) {
+            return false;
+        }
         Image image = (Image) other;
-        return alternativeText.equals(image.alternativeText) && url.equals(image.url);
+        return alternativeText.equals(image.alternativeText)
+                && url.equals(image.url);
     }
 
     @Override

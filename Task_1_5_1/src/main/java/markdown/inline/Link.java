@@ -1,8 +1,8 @@
 package markdown.inline;
 
-import markdown.Element;
-
 import java.util.Objects;
+
+import markdown.Element;
 
 /**
  * Inline-ссылка Markdown.
@@ -34,8 +34,12 @@ public class Link extends Element {
 
     @Override
     public boolean equals(Object other) {
-        if (this == other) return true;
-        if (other == null || getClass() != other.getClass()) return false;
+        if (this == other) {
+            return true;
+        }
+        if (other == null || getClass() != other.getClass()) {
+            return false;
+        }
         Link link = (Link) other;
         return label.equals(link.label) && url.equals(link.url);
     }

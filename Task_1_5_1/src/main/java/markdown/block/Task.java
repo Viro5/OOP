@@ -1,9 +1,9 @@
 package markdown.block;
 
+import java.util.Objects;
+
 import markdown.Element;
 import markdown.inline.Text;
-
-import java.util.Objects;
 
 /**
  * Элемент чек-листа Markdown.
@@ -35,8 +35,12 @@ public class Task extends Element {
 
     @Override
     public boolean equals(Object other) {
-        if (this == other) return true;
-        if (other == null || getClass() != other.getClass()) return false;
+        if (this == other) {
+            return true;
+        }
+        if (other == null || getClass() != other.getClass()) {
+            return false;
+        }
         Task task = (Task) other;
         return completed == task.completed && description.equals(task.description);
     }

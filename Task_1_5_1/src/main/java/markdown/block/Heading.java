@@ -1,9 +1,9 @@
 package markdown.block;
 
+import java.util.Objects;
+
 import markdown.Element;
 import markdown.inline.Text;
-
-import java.util.Objects;
 
 /**
  * Заголовок Markdown уровней от 1 до 6.
@@ -34,14 +34,20 @@ public class Heading extends Element {
     @Override
     public String toMarkdown() {
         StringBuilder prefix = new StringBuilder();
-        for (int i = 0; i < level; i++) prefix.append('#');
+        for (int i = 0; i < level; i++) {
+            prefix.append('#');
+        }
         return prefix + " " + content.toMarkdown();
     }
 
     @Override
     public boolean equals(Object other) {
-        if (this == other) return true;
-        if (other == null || getClass() != other.getClass()) return false;
+        if (this == other) {
+            return true;
+        }
+        if (other == null || getClass() != other.getClass()) {
+            return false;
+        }
         Heading heading = (Heading) other;
         return level == heading.level && content.equals(heading.content);
     }

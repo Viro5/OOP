@@ -1,8 +1,8 @@
 package markdown.block;
 
-import markdown.Element;
-
 import java.util.Objects;
+
+import markdown.Element;
 
 /**
  * Многострочный блок кода Markdown.
@@ -18,13 +18,17 @@ public class CodeBlock extends Element {
 
     @Override
     public String toMarkdown() {
-        return "```" + language + "\n" + code + "\n```";
+        return "```" + language + "\\n" + code + "\\n```";
     }
 
     @Override
     public boolean equals(Object other) {
-        if (this == other) return true;
-        if (other == null || getClass() != other.getClass()) return false;
+        if (this == other) {
+            return true;
+        }
+        if (other == null || getClass() != other.getClass()) {
+            return false;
+        }
         CodeBlock that = (CodeBlock) other;
         return code.equals(that.code) && language.equals(that.language);
     }

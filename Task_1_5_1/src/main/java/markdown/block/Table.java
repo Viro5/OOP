@@ -1,12 +1,12 @@
 package markdown.block;
 
-import markdown.Element;
-import markdown.inline.Text;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+
+import markdown.Element;
+import markdown.inline.Text;
 
 /**
  * Markdown-таблица с поддержкой выравнивания и Builder.
@@ -34,7 +34,9 @@ public class Table extends Element {
 
     @Override
     public String toMarkdown() {
-        if (rows.isEmpty()) return "";
+        if (rows.isEmpty()) {
+            return "";
+        }
 
         int columns = rows.get(0).size();
         int[] widths = new int[columns];
@@ -62,7 +64,9 @@ public class Table extends Element {
     private void appendRow(StringBuilder result, List<Element> row, int[] widths) {
         result.append("| ");
         for (int column = 0; column < widths.length; column++) {
-            if (column > 0) result.append(" | ");
+            if (column > 0) {
+                result.append(" | ");
+            }
             String value = row.get(column).toMarkdown();
             int padding = widths[column] - value.length();
             int alignment = alignmentFor(column);
@@ -82,11 +86,15 @@ public class Table extends Element {
             result.append(' ');
             int width = Math.max(3, widths[column]);
             int alignment = alignmentFor(column);
-            if (alignment == ALIGN_CENTER) result.append(':');
+            if (alignment == ALIGN_CENTER) {
+                result.append(':');
+            }
             for (int i = 0; i < width; i++) {
                 result.append('-');
             }
-            if (alignment == ALIGN_RIGHT || alignment == ALIGN_CENTER) result.append(':');
+            if (alignment == ALIGN_RIGHT || alignment == ALIGN_CENTER) {
+                result.append(':');
+            }
             result.append(' ');
             result.append('|');
         }
@@ -97,18 +105,28 @@ public class Table extends Element {
     }
 
     private void appendSpaces(StringBuilder target, int count) {
-        for (int i = 0; i < count; i++) target.append(' ');
+        for (int i = 0; i < count; i++) {
+            target.append(' ');
+        }
     }
 
     @Override
     public boolean equals(Object other) {
-        if (this == other) return true;
-        if (other == null || getClass() != other.getClass()) return false;
+        if (this == other) {
+            return true;
+        }
+        if (other == null || getClass() != other.getClass()) {
+            return false;
+        }
         Table table = (Table) other;
         if (rowLimit != table.rowLimit || !rows.equals(table.rows)
-                || alignments.length != table.alignments.length) return false;
+                || alignments.length != table.alignments.length) {
+            return false;
+        }
         for (int i = 0; i < alignments.length; i++) {
-            if (alignments[i] != table.alignments[i]) return false;
+            if (alignments[i] != table.alignments[i]) {
+                return false;
+            }
         }
         return true;
     }
@@ -131,7 +149,8 @@ public class Table extends Element {
             for (int alignment : alignments) {
                 if (alignment != ALIGN_LEFT && alignment != ALIGN_RIGHT
                         && alignment != ALIGN_CENTER) {
-                    throw new IllegalArgumentException("Unknown column alignment: " + alignment);
+                    throw new IllegalArgumentException(
+                            "Unknown column alignment: " + alignment);
                 }
             }
             this.alignments = alignments.clone();
@@ -140,7 +159,9 @@ public class Table extends Element {
 
         /** Задаёт максимальное число строк данных, не считая заголовок. */
         public Builder withRowLimit(int rowLimit) {
-            if (rowLimit < 0) throw new IllegalArgumentException("rowLimit cannot be negative");
+            if (rowLimit < 0) {
+                throw new IllegalArgumentException("rowLimit cannot be negative");
+            }
             this.rowLimit = rowLimit;
             return this;
         }
@@ -148,10 +169,14 @@ public class Table extends Element {
         /** Добавляет строку; обычные объекты автоматически оборачиваются в Text. */
         public Builder addRow(Object... cells) {
             Objects.requireNonNull(cells, "cells");
-            if (cells.length == 0) throw new IllegalArgumentException("A row cannot be empty");
+            if (cells.length == 0) {
+                throw new IllegalArgumentException("A row cannot be empty");
+            }
             List<Element> row = new ArrayList<>();
             for (Object cell : cells) {
-                if (cell == null) throw new IllegalArgumentException("Table cells cannot be null");
+                if (cell == null) {
+                    throw new IllegalArgumentException("Table cells cannot be null");
+                }
                 if (cell instanceof Element) {
                     row.add((Element) cell);
                 } else {
@@ -159,7 +184,8 @@ public class Table extends Element {
                 }
             }
             if (!rows.isEmpty() && row.size() != rows.get(0).size()) {
-                throw new IllegalArgumentException("All table rows must have the same number of cells");
+                throw new IllegalArgumentException(
+                        "All table rows must have the same number of cells");
             }
             rows.add(row);
             return this;
@@ -167,9 +193,12 @@ public class Table extends Element {
 
         /** Создаёт таблицу. */
         public Table build() {
-            if (rows.isEmpty()) throw new IllegalStateException("Table must contain a header row");
+            if (rows.isEmpty()) {
+                throw new IllegalStateException("Table must contain a header row");
+            }
             if (alignments.length > 0 && alignments.length != rows.get(0).size()) {
-                throw new IllegalStateException("Number of alignments must match number of columns");
+                throw new IllegalStateException(
+                        "Number of alignments must match number of columns");
             }
             return new Table(this);
         }

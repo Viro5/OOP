@@ -1,11 +1,11 @@
 package markdown.block;
 
-import markdown.Element;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+
+import markdown.Element;
 
 /**
  * Упорядоченный или неупорядоченный Markdown-список.
@@ -23,7 +23,9 @@ public class MarkdownList extends Element {
     public String toMarkdown() {
         StringBuilder result = new StringBuilder();
         for (int i = 0; i < items.size(); i++) {
-            if (i > 0) result.append('\n');
+            if (i > 0) {
+                result.append('\n');
+            }
             result.append(ordered ? (i + 1) + ". " : "- ");
             result.append(items.get(i).toMarkdown());
         }
@@ -32,8 +34,12 @@ public class MarkdownList extends Element {
 
     @Override
     public boolean equals(Object other) {
-        if (this == other) return true;
-        if (other == null || getClass() != other.getClass()) return false;
+        if (this == other) {
+            return true;
+        }
+        if (other == null || getClass() != other.getClass()) {
+            return false;
+        }
         MarkdownList that = (MarkdownList) other;
         return ordered == that.ordered && items.equals(that.items);
     }
